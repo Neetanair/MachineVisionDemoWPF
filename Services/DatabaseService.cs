@@ -1,20 +1,14 @@
 ﻿using MachineVision.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System;
-using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Configuration;
 
 namespace MachineVision.Services
 {
 
     public class DatabaseService
     {
-        string connectionString ="Data Source=NEETA-LAPTOP\\SQLEXPRESS;Initial Catalog=MachineVision;Integrated Security=True;";
-
+        string connectionString = ConfigurationManager.ConnectionStrings["MachineVisionDB"].ConnectionString;
+   
         public void SaveResult(InspectionResult result)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
